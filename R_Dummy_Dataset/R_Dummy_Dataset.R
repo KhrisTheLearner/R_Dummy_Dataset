@@ -1,10 +1,22 @@
-# ==============SETTING WORK===========================================
+# =================== ENVIRONMENT SETUP ==================================
+library(dotenv)
 
-# Setting the working directory
-setwd("C:/Users/UGHE Staff/Desktop/My_R_Projects/R_Dummy_Dataset")
-working_directory <- setwd("C:/Users/UGHE Staff/Desktop/My_R_Projects/R_Dummy_Dataset")
+# Load environment variables from .env file in project root
+dotenv::load_dot_env()
 
-# =========================SAVING WORK ========================================================
+# Get the working directory from the environment
+working_directory <- Sys.getenv("WORKING_DIRECTORY")
+
+if (working_directory == "") {
+  stop("WORKING_DIRECTORY is not set in your .env file!")
+}
+
+# Set the working directory
+setwd(working_directory)
+
+cat("Working directory set to:", getwd(), "\n")
+
+# ========================= SAVING WORK =================================================
 
 # Save the work space
 save.image("R_Dummy_Dataset.RData")
